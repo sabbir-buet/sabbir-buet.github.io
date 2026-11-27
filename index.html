@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Md Sabbir Hossain</title>
+<meta name="description" content="Md Sabbir Hossain — M.Sc. researcher in Industrial & Production Engineering at BUET. Machine learning, optimization and simulation for production systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, quiet, precise — a researcher introducing himself to a professor.
+   IDEA: a journal plate — numbered figures, captions, hairline rules.
+   PICTURE: portrait slot + a schematic Pareto-front plate from the current thesis.
+   COLOUR and TYPE: white paper, ink #10131a, carmine + prussian inks; Literata throughout.
+   LAYOUT: hero (name, summary, portrait), then sections as plate entries with figure slots. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mute:light-dark(#555b66,#a3a9b4);
+--rule:light-dark(#dfe2e7,#2a2f38);--red:light-dark(#c1121f,#ff6b6b);--blue:light-dark(#0b4f8a,#7fb5ea);
+--ph:light-dark(#f4f6f9,#171b22);--phb:light-dark(#b9c0cb,#3c434f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Literata,Georgia,"Times New Roman",serif;overflow-x:clip}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.wrap{max-width:1140px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.band+.band{border-top:1px solid var(--rule)}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;gap:18px;align-items:center;padding:10px max(5vw,16px)}
+nav b{font-weight:600;white-space:nowrap;margin-inline-end:auto}
+.scroll{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}
+.scroll a{flex:none;color:var(--mute);text-decoration:none;font-size:15px;padding:10px 0}
+.scroll a:hover{color:var(--ink)}
+@media(max-width:700px){nav b{display:none}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+h1{font-size:clamp(36px,5.4vw,56px);line-height:1.05;font-weight:600;margin:0 0 10px;text-wrap:balance}
+.role{font-size:19px;color:var(--mute);margin:0 0 22px}
+.lede{font-size:18px;max-width:62ch;margin:0 0 22px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+.tags li{border:1px solid var(--rule);border-radius:999px;padding:5px 13px;font-size:14.5px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-size:15.5px;background:none;font-family:inherit;cursor:pointer}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--red)}
+.contact{margin-top:18px;font-size:15px;color:var(--mute)}
+/* photo placeholders */
+.ph{position:relative;background:var(--ph);border:1.5px dashed var(--phb);border-radius:8px;overflow:hidden;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:14px;padding:14px}
+.ph::before{content:"";width:34px;height:28px;margin:0 auto 8px;display:block;border:1.5px solid currentColor;border-radius:4px;
+ background:radial-gradient(circle at 50% 55%,currentColor 0 5px,transparent 6px)}
+.ph span{display:block}.ph small{display:block;font-size:13px;opacity:.8;margin-top:2px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph.has{border:0;padding:0}
+.portrait{aspect-ratio:4/5;width:100%;max-width:380px;justify-self:end}
+.wide{aspect-ratio:16/9}
+/* sections */
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.1;font-weight:600;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 28px}
+h3{font-size:19px;line-height:1.3;font-weight:600;margin:0 0 4px;text-wrap:balance}
+.meta{color:var(--mute);font-size:15px;margin:0 0 10px}
+.when{white-space:nowrap}
+ul.pts{margin:0;padding-inline-start:1.15em}ul.pts li{margin:4px 0}
+.k{color:var(--red);font-weight:600;white-space:nowrap}
+/* figure plate */
+.plate{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-bottom:40px}
+.fig{position:relative;min-height:320px;border:1px solid var(--rule);border-radius:8px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{font-size:14.5px;color:var(--mute);margin-top:8px}
+.cap b{color:var(--ink)}
+/* research entries */
+.entry{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(18px,3.5vw,44px);padding:28px 0;border-top:1px solid var(--rule)}
+.entry:first-of-type{border-top:0}
+.label{font-size:14px;color:var(--blue);margin:0 0 6px}
+/* pubs */
+.pub{padding:18px 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:2.2em minmax(0,1fr)}
+.pub:first-of-type{border-top:0}
+.pub .n{color:var(--red);font-weight:600}
+.pub p{margin:0}.status{display:inline-block;font-size:13.5px;color:var(--blue);border:1px solid currentColor;border-radius:4px;padding:1px 8px;margin-top:8px}
+/* grids */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+.item{padding:16px 0;border-top:1px solid var(--rule)}
+.item:first-child{border-top:0;padding-top:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.card .ph{aspect-ratio:4/3;margin-bottom:10px}
+.card p{margin:0;font-size:15px;color:var(--mute)}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:start;padding:10px 12px 10px 0;border-top:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;width:11em}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.gallery .ph{aspect-ratio:4/3}
+footer{color:var(--mute);font-size:14.5px}
+@media(max-width:800px){
+ .hero{grid-template-columns:1fr}.portrait{justify-self:start;max-width:260px;order:-1}
+ .plate,.entry,.two{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){table{font-size:14px}th{width:auto;display:block;border:0;padding-bottom:0}td{display:block;border:0;padding-top:2px}tr{display:block;border-top:1px solid var(--rule);padding:6px 0}.gallery{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+ <b>Md Sabbir Hossain</b>
+ <div class="scroll">
+  <a href="#research">Research</a><a href="#publications">Publications</a><a href="#education">Education</a>
+  <a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#leadership">Leadership</a><a href="#contact">Contact</a>
+ </div>
+</div></nav>
+
+<header class="band"><div class="wrap hero">
+ <div>
+  <h1>Md Sabbir Hossain</h1>
+  <p class="role">M.Sc. student &amp; Research Assistant, Industrial &amp; Production Engineering, BUET</p>
+  <p class="lede">I build machine-learning, optimization and simulation models that help real production systems plan better — most recently a framework that embeds ML surrogates inside a MILP to plan daily production in an edible-oil refinery. I am seeking a Ph.D. position in operations research, process systems engineering or data-driven manufacturing.</p>
+  <ul class="tags">
+   <li>ML surrogate modelling</li><li>Mixed-integer optimization</li><li>Multi-objective optimization</li>
+   <li>Discrete-event simulation</li><li>Supply chains under uncertainty</li>
+  </ul>
+  <div class="btns" id="links">
+   <a class="btn pri" href="mailto:mrsabbir55@gmail.com">Email me</a>
+  </div>
+  <p class="contact">mrsabbir55@gmail.com · Dhaka, Bangladesh</p>
+ </div>
+ <!-- PHOTO: put your portrait at images/profile.jpg (portrait, ~4:5) -->
+ <div class="ph portrait" data-src="images/profile.jpg" data-alt="Portrait of Md Sabbir Hossain"><div><span>Add profile photo</span><small>images/profile.jpg · 4:5 portrait</small></div></div>
+</div></header>
+
+<section class="band" id="research"><div class="wrap">
+ <h2>Research</h2>
+ <p class="sub">Graduate and undergraduate research at the Department of IPE, BUET.</p>
+
+ <div class="plate">
+  <div>
+   <div class="fig" id="pareto" role="img" aria-label="Schematic of a Pareto front trading off cost against loss percentage"></div>
+   <p class="cap"><b>Fig. 1</b> Schematic of the M.Sc. thesis idea: NSGA-II trades off production cost against Loss % and RSO yield. Illustrative only, not thesis data.</p>
+  </div>
+  <div>
+   <p class="label">M.Sc. thesis · Oct 2025 – present</p>
+   <h3>A Machine Learning-Guided Framework for Daily Production Planning in an Edible Oil Refinery</h3>
+   <p class="meta">Supervisor: Dr. Sultana Parveen, Professor, IPE, BUET</p>
+   <ul class="pts">
+    <li>Developed ML surrogate models (Random Forest, XGBoost, MLR) to predict RSO yield and Loss %.</li>
+    <li>Formulated and solved a cost-minimizing MILP with the linearized ML surrogates embedded as constraints.</li>
+    <li>Validated optimized daily plans by back-testing against historical records and by sensitivity analysis on prices and feedstock quality.</li>
+    <li>Generated a Pareto front trading off cost, Loss % and RSO yield with NSGA-II.</li>
+   </ul>
+  </div>
+ </div>
+
+ <div id="projects"></div>
+</div></section>
+
+<section class="band" id="publications"><div class="wrap">
+ <h2>Publications</h2>
+ <p class="sub">Manuscripts under review.</p>
+ <div class="pub"><span class="n">1.</span><div>
+  <p><b>Md Sabbir Hossain</b> et al. Machine-Learning-Based Loss Forecasting and Chemical Dosing Optimization in an Industrial Soybean Oil Refinery: Predictive Performance and Identification Limits. <i>Computers and Chemical Engineering</i> (Elsevier).</p>
+  <span class="status">Under review · CACE-D-26-01598 · First author</span>
+ </div></div>
+ <div class="pub"><span class="n">2.</span><div>
+  <p><b>Md Sabbir Hossain</b> et al. Brand linkage and vitamin A dosing margin at the refinery dispatch point: evidence from bulk soybean and palm oil in Bangladesh. <i>Measurement: Food</i> (Elsevier).</p>
+  <span class="status">Under review · MEAFOO-D-26-00239 · First author</span>
+ </div></div>
+</div></section>
+
+<section class="band" id="education"><div class="wrap">
+ <h2>Education</h2>
+ <p class="sub">Bangladesh University of Engineering and Technology (BUET), Dhaka</p>
+ <div class="two">
+  <div class="item">
+   <h3>M.Sc. in Industrial &amp; Production Engineering</h3>
+   <p class="meta"><span class="when">Apr 2024 – present</span></p>
+   <p>CGPA <span class="k">3.50 / 4.00</span></p>
+  </div>
+  <div class="item">
+   <h3>B.Sc. in Industrial &amp; Production Engineering</h3>
+   <p class="meta"><span class="when">Apr 2019 – Jul 2024</span></p>
+   <p>CGPA <span class="k">3.58 / 4.00</span> · last 60 credits <span class="k">3.75 / 4.00</span></p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="experience"><div class="wrap">
+ <h2>Experience</h2>
+ <p class="sub">Research and industry.</p>
+ <div class="two" id="jobs"></div>
+</div></section>
+
+<section class="band" id="design"><div class="wrap">
+ <h2>Design &amp; course projects</h2>
+ <p class="sub">Product design, operations research and CAD work. Full 3D models on <a href="https://grabcad.com/md.sabbir.hossain-3">my GrabCAD profile</a>.</p>
+ <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+ <h2>Skills, awards &amp; certifications</h2>
+ <p class="sub">Tools I use and recognition received.</p>
+ <div class="two">
+  <table><tbody id="skilltab"></tbody></table>
+  <div>
+   <h3>Awards</h3>
+   <ul class="pts" style="margin-bottom:22px">
+    <li>BUET Technical Scholarship <span class="meta when">(Apr 2019 – Jun 2024)</span></li>
+    <li>University Stipend 2021 <span class="meta when">(Jun 2021 – May 2022)</span></li>
+    <li>Ankur International Best Volunteer 2023 <span class="meta when">(Mar 2024)</span></li>
+   </ul>
+   <h3>Certifications</h3>
+   <ul class="pts">
+    <li>Supply Chain Operations, Planning, Sourcing and Logistics — Rutgers University, Coursera <span class="meta when">(2020)</span></li>
+    <li>Complete Microsoft Excel Master Class — Udemy <span class="meta when">(2023)</span></li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="leadership"><div class="wrap">
+ <h2>Leadership &amp; service</h2>
+ <p class="sub">Volunteering and student organizations.</p>
+ <div class="two" id="lead"></div>
+ <!-- PHOTOS: activity photos at images/activity-1.jpg, -2, -3 -->
+ <div class="gallery">
+  <div class="ph" data-src="images/activity-1.jpg"><div><span>Add activity photo</span><small>images/activity-1.jpg</small></div></div>
+  <div class="ph" data-src="images/activity-2.jpg"><div><span>Add activity photo</span><small>images/activity-2.jpg</small></div></div>
+  <div class="ph" data-src="images/activity-3.jpg"><div><span>Add activity photo</span><small>images/activity-3.jpg</small></div></div>
+ </div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap">
+ <h2>Contact</h2>
+ <p class="sub">I'd be glad to discuss research opportunities.</p>
+ <div class="two">
+  <div>
+   <p style="margin-top:0">Email: <a href="mailto:mrsabbir55@gmail.com">mrsabbir55@gmail.com</a><br>Phone: <span class="when">+880 1721 882151</span><br>LinkedIn: <a href="https://www.linkedin.com/in/mrsabbir55">linkedin.com/in/mrsabbir55</a><br>Location: Dhaka, Bangladesh</p>
+   <button class="btn" id="copy" type="button">Copy email address</button>
+  </div>
+  <div>
+   <h3>References</h3>
+   <p class="meta" style="margin-bottom:6px">Dr. Sultana Parveen — Professor, Department of IPE, BUET</p>
+   <p class="meta">RM Shahbab — Assistant Professor (on leave), Department of IPE, BUET</p>
+   <p class="meta">Contact details available on request.</p>
+  </div>
+ </div>
+</div></section>
+
+<footer class="band"><div class="wrap">© 2026 Md Sabbir Hossain · Last updated November 2026</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ===== EDIT YOUR LINKS HERE — a button only appears once its url is filled ===== */
+const LINKS=[
+ {label:'Download CV',url:''},        // e.g. 'Md_Sabbir_Hossain_CV.pdf'
+ {label:'Google Scholar',url:''},
+ {label:'ORCID',url:''},
+ {label:'LinkedIn',url:'https://www.linkedin.com/in/mrsabbir55'},
+ {label:'ResearchGate',url:''},
+ {label:'GitHub',url:''},
+ {label:'GrabCAD',url:'https://grabcad.com/md.sabbir.hossain-3'}
+];
+document.getElementById('links').insertAdjacentHTML('beforeend',
+ LINKS.filter(l=>l.url).map(l=>`<a class="btn" href="${esc(l.url)}">${esc(l.label)}</a>`).join(''));
+
+const PROJECTS=[
+ {tag:'M.Sc. project · Oct 2025 – Feb 2026',t:'Simulation-Based Analysis of a Multi-Process RMG Production System (Sewing)',sup:'Dr. Nafis Ahmad, Professor, IPE, BUET',img:'images/rmg-simulation.jpg',
+  pts:['Built a discrete-event simulation of a 21-process RMG sewing line in Plant Simulation, modelling machine breakdowns, rework, and push/pull production control.',
+   'Identified and quantified how disturbances degraded throughput, WIP and cycle time under push control.',
+   'Showed that pull (Kanban) control cut WIP by <span class="k">50%+</span> and cycle time by <span class="k">~30%</span> versus push; a balanced, quality-improved scenario raised throughput to <span class="k">235 units/day</span>.']},
+ {tag:'M.Sc. project · Apr 2024 – Aug 2025',t:'Integrating Uncertainty Analysis into Reverse Supply Chains: Insights from Literature',sup:'Dr. Kais Bin Zaman, Professor, IPE, BUET',img:'images/reverse-supply-chain.jpg',
+  pts:['Mapped sources of reverse-supply-chain uncertainty: demand shifts, supply gaps, disruptions, regulation, technology change, and geopolitical and economic forces.',
+   'Found that ML, stochastic modelling and robust optimization help, but real-world implementation still lags behind theory.',
+   'Noted that despite advances in AI, blockchain and IoT, real-time end-to-end visibility in reverse logistics remains unresolved.']},
+ {tag:'B.Sc. thesis · Apr 2023 – Jun 2024',t:'Performance Evaluation of a Bangladeshi Call Centre Using M/M/s Queuing Model and Optimizing the Number of Call Agents',sup:'Dr. Sultana Parveen, Professor, IPE, BUET',img:'images/call-centre-queue.jpg',
+  pts:['Analyzed call-centre performance with M/M/1, M/M/1-k, M/M/s and M/M/s-k queuing models.',
+   'Optimized agent allocation, cutting average customer waiting time from <span class="k">232.3 s</span> to <span class="k">4.6 s</span>.',
+   'Proposed a data-driven decision framework balancing service quality against staffing efficiency.']}
+];
+/* PHOTOS: one figure per project — file names shown in each placeholder */
+document.getElementById('projects').innerHTML=PROJECTS.map((p,i)=>`
+ <article class="entry">
+  <div><p class="label">${p.tag}</p><h3>${p.t}</h3><p class="meta">Supervisor: ${p.sup}</p>
+   <ul class="pts">${p.pts.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+  <div><div class="ph wide" data-src="${p.img}"><div><span>Add figure for this project</span><small>${p.img}</small></div></div>
+   <p class="cap"><b>Fig. ${i+2}</b> Add a caption for your figure.</p></div>
+ </article>`).join('');
+
+const JOBS=[
+ {t:'Research Assistant',o:'Department of IPE, BUET',d:'Dec 2025 – present',pts:[
+  'Literature review, data collection, analysis and interpretation for ongoing research projects.',
+  'Simulation, optimization and data-driven models for manufacturing and production systems, using Python, MATLAB, Excel and Plant Simulation.',
+  'Preparing reports, manuscripts, presentations and journal submissions; model validation and scenario analysis with faculty.']},
+ {t:'Technical Management Trainee',o:'Abul Khair Group',d:'Feb – Dec 2025',pts:[
+  'Coordinated production planning from raw-material availability, requirements and inventory levels.',
+  'Used ERP production, inventory and material data for planning, tracking and decisions.',
+  'Monitored raw materials, packaging, WIP and finished goods; aligned procurement, warehouse, production, quality and maintenance with schedules.']},
+ {t:'Industrial Trainee',o:'Reedisha Knitex Limited, Gazipur',d:'Apr – May 2023',pts:[
+  'Hands-on exposure to knitting, dyeing, finishing and garment production, and to PPC for workload balancing and on-time delivery.',
+  'Applied time study, line balancing and productivity analysis within compliance, health and safety standards.']}
+];
+document.getElementById('jobs').innerHTML=JOBS.map(j=>`<div class="item"><h3>${j.t}</h3>
+ <p class="meta">${j.o} · <span class="when">${j.d}</span></p><ul class="pts">${j.pts.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+/* PHOTOS: CAD renders / prototype photos — file names shown in each placeholder */
+const CARDS=[
+ {t:'Pond Trash Cleaner & Water Quality Monitor',s:'Product design · 2023. IoT-enabled robotic lake cleaner with multi-parameter sensors, remote control and TUYA app monitoring.',img:'images/pond-cleaner.jpg'},
+ {t:'Profit Maximization with Linear Programming',s:'Operations research · 2021–22. Simplex LP in Excel Solver for JOYEETA’s product line, with add/drop product scenarios.',img:'images/lp-project.jpg'},
+ {t:'RE50 Wheel Loader',s:'SolidWorks 3D model · 2024.',img:'images/wheel-loader.jpg'},
+ {t:'Zoomlion Combine Harvester',s:'CATIA V5 3D model · 2024.',img:'images/harvester.jpg'},
+ {t:'HTC D20 Dust Extractor',s:'SolidWorks 3D model · 2020.',img:'images/dust-extractor.jpg'},
+ {t:'Floor Layout Design',s:'AutoCAD 2D layout · 2019–20.',img:'images/floor-layout.jpg'}
+];
+document.getElementById('cards').innerHTML=CARDS.map(c=>`<div class="card">
+ <div class="ph" data-src="${c.img}"><div><span>Add image</span><small>${c.img}</small></div></div>
+ <h3>${c.t}</h3><p>${c.s}</p></div>`).join('');
+
+const SKILLS=[['Optimization','Gurobi, MILP, NSGA-II, Excel Solver'],['Programming','Python, C'],['Simulation','Plant Simulation, Arena, MATLAB, Ansys'],['CAD','SolidWorks, CATIA V5, AutoCAD'],['Office & ERP','Excel, PowerPoint, Word, Oracle ERP']];
+document.getElementById('skilltab').innerHTML=SKILLS.map(([a,b])=>`<tr><th>${a}</th><td>${b}</td></tr>`).join('');
+
+const LEAD=[
+ {t:'Project Coordinator',o:'Ankur International',d:'2021 – present',s:'Voluntary organization supporting disaster relief, education, food, shelter and other critical needs.'},
+ {t:'Vice President',o:'BUET Career Club',d:'May 2023 – Jul 2024',s:'Coordinated workshops, seminars and industry engagement; connected students with alumni and companies.'},
+ {t:'President',o:'BADHAN, Sher-E-Bangla Hall Unit, BUET',d:'May 2023 – Jul 2024',s:'Led voluntary blood-donation awareness and organized a free blood-group testing campaign.'}
+];
+document.getElementById('lead').innerHTML=LEAD.map(l=>`<div class="item"><h3>${l.t}</h3><p class="meta">${l.o} · <span class="when">${l.d}</span></p><p style="margin:0">${l.s}</p></div>`).join('');
+
+/* Load photos: a placeholder becomes the photo once the file exists */
+for(const ph of document.querySelectorAll('.ph[data-src]')){
+ const img=new Image();img.alt=ph.dataset.alt||'';img.onload=()=>{ph.textContent='';ph.appendChild(img);ph.classList.add('has')};
+ img.src=ph.dataset.src;
+}
+
+/* Fig. 1 — schematic Pareto front */
+const s=document.getElementById('pareto');
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,sm=W<420;
+ const L=sm?40:56,R=18,T=22,B=sm?44:52,w=W-L-R,h=H-T-B;
+ const X=v=>L+v*w,Y=v=>T+(1-v)*h;
+ const front=[];for(let i=0;i<=11;i++){const x=.08+i*.075;front.push([x,.1+.62/(1+(x-.05)*7)])}
+ let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+ const cloud=[];for(let i=0;i<46;i++){const x=.1+rnd()*.82,f=.1+.62/(1+(x-.05)*7);cloud.push([x,Math.min(.95,f+.06+rnd()*.32)])}
+ const pick=front[4];
+ s.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
+  <g stroke="var(--rule)">${[.25,.5,.75].map(v=>`<line x1="${L}" x2="${L+w}" y1="${Y(v)}" y2="${Y(v)}"/>`).join('')}</g>
+  <line x1="${L}" y1="${T}" x2="${L}" y2="${T+h}" stroke="var(--ink)"/><line x1="${L}" y1="${T+h}" x2="${L+w}" y2="${T+h}" stroke="var(--ink)"/>
+  ${cloud.map(([x,y])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="3.2" fill="var(--blue)" opacity=".35"/>`).join('')}
+  <polyline points="${front.map(([x,y])=>X(x)+','+Y(y)).join(' ')}" fill="none" stroke="var(--red)" stroke-width="2"/>
+  ${front.map(([x,y])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="4.2" fill="var(--bg)" stroke="var(--red)" stroke-width="2"/>`).join('')}
+  <circle cx="${X(pick[0])}" cy="${Y(pick[1])}" r="8" fill="none" stroke="var(--ink)"/>
+  <text x="${X(pick[0])+12}" y="${Y(pick[1])-12}" font-size="13" fill="var(--ink)">chosen plan</text>
+  <text x="${X(.62)}" y="${Y(.13)-10}" font-size="13" fill="var(--red)">Pareto front</text>
+  <text x="${X(.6)}" y="${Y(.86)}" font-size="13" fill="var(--blue)">${sm?'dominated':'dominated plans'}</text>
+  <text x="${L+w/2}" y="${H-14}" font-size="13" text-anchor="middle" fill="var(--mute)">Production cost →</text>
+  <text transform="translate(${sm?16:22},${T+h/2}) rotate(-90)" font-size="13" text-anchor="middle" fill="var(--mute)">Loss % →</text>
+ </svg>`};
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+document.getElementById('copy').addEventListener('click',async e=>{
+ try{await navigator.clipboard.writeText('mrsabbir55@gmail.com');e.target.textContent='Copied'}
+ catch{e.target.textContent='mrsabbir55@gmail.com'}
+});
+}
+</script>
+</body>
+</html>
